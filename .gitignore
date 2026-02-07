@@ -1,0 +1,19 @@
+.vscode/**
+.vscode-test/**
+**/*.map
+**/*.ts
+node_modules/**
+.policy-push-blocked
+.policy-commit-blocked
+
+# Build and package
+out/
+*.vsix
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*

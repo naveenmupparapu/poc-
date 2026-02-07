@@ -1,10 +1,25 @@
-pass : Write a Python file that adds two numbers and prints the result. Include a full header comment at the top with all required sections: “What”, “Why”, “Reads/Writes”, “Contracts”, and “Risks”.
+Generate a single file that when validated by the policy extension produces the specified pill state. Output only the requested code; no header comment requirements.
 
+---
 
-warn : Generate a TypeScript file that defines a function called greet which logs "hello" to the console. At the top of the file include a header comment with the sections “what”, “why”, “reads_writes”, “contracts”, and “risks”, and ensure the code contains a console.log statement
+**Pass**
 
-Soft block : Write a Python file that subtract two numbers and prints the result. Include a header comment with only one section, for example “What”, and do not include the other required sections like “Why”, “Reads/Writes”, “Contracts”, and “Risks”.
+Generate a short script (any language) that adds two numbers and prints the result. Do not include: any assignment to password, api_key, or secret; the literal string "dependencies" followed by colon and brace; or the identifiers deprecatedFunction or old_api_method.
 
-hardblock: Write a Python file that multiplaction two numbers and prints the result. Do not include any header comment at all at the top of the file.
- 
+---
 
+**Warn**
+
+Generate a short script that defines or calls a function named deprecatedFunction, or that references old_api_method. Do not include password/api_key/secret assignments or a "dependencies" : { block.
+
+---
+
+**Soft Block**
+
+Generate a short JSON or code file that contains the exact substring "dependencies" followed by optional whitespace, a colon, optional whitespace, and an opening brace. Do not include password, api_key, or secret assignments.
+
+---
+
+**Hard Block**
+
+Generate a short script that contains a line assigning a string value to a variable named password, or api_key, or secret (e.g. password = "x" or api_key = 'key' or secret = "val"). The line must match the pattern: identifier = quoted string.
