@@ -1,0 +1,170 @@
+{
+  "_file_header": {
+    "what": "VS Code Policy Validator extension manifest",
+    "why": "Defines extension metadata for VS Code and npm",
+    "reads_writes": "Read by: npm, VS Code. Writes: none",
+    "contracts": "NPM package spec; VS Code extension manifest schema",
+    "risks": "Invalid JSON breaks extension load"
+  },
+  "name": "policy-validator",
+  "displayName": "Policy Validator",
+  "description": "Validates files against policy rules from .vscode/policy.json",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "policy.showPanel",
+        "title": "Policy: Show Compliance"
+      },
+      {
+        "command": "policy.pushWithCheck",
+        "title": "Policy: Push to GitHub"
+      },
+      {
+        "command": "policy.commitWithCheck",
+        "title": "Policy: Commit"
+      },
+      {
+        "command": "policy.stageWithCheck",
+        "title": "Policy: Stage"
+      },
+      {
+        "command": "policy.installPreCommitHook",
+        "title": "Policy: Install Git pre-commit hook"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "policy.stageWithCheck",
+          "group": "1_modification",
+          "when": "scmProvider == git"
+        },
+        {
+          "command": "policy.commitWithCheck",
+          "group": "3_commit",
+          "when": "scmProvider == git"
+        },
+        {
+          "command": "policy.pushWithCheck",
+          "group": "5_push",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "policy.pill.clear",
+        "description": "Policy status: Clear",
+        "defaults": {
+          "dark": "#3498db",
+          "light": "#2980b9",
+          "highContrast": "#3498db"
+        }
+      },
+      {
+        "id": "policy.pill.clear.background",
+        "description": "Policy pill background: Clear",
+        "defaults": {
+          "dark": "#3498db",
+          "light": "#2980b9",
+          "highContrast": "#3498db"
+        }
+      },
+      {
+        "id": "policy.pill.pass",
+        "description": "Policy status: Pass",
+        "defaults": {
+          "dark": "#2ecc71",
+          "light": "#27ae60",
+          "highContrast": "#2ecc71"
+        }
+      },
+      {
+        "id": "policy.pill.pass.background",
+        "description": "Policy pill background: Pass",
+        "defaults": {
+          "dark": "#2ecc71",
+          "light": "#27ae60",
+          "highContrast": "#2ecc71"
+        }
+      },
+      {
+        "id": "policy.pill.warn",
+        "description": "Policy status: Warn",
+        "defaults": {
+          "dark": "#e67e22",
+          "light": "#d35400",
+          "highContrast": "#e67e22"
+        }
+      },
+      {
+        "id": "policy.pill.warn.background",
+        "description": "Policy pill background: Warn",
+        "defaults": {
+          "dark": "#e67e22",
+          "light": "#d35400",
+          "highContrast": "#e67e22"
+        }
+      },
+      {
+        "id": "policy.pill.softBlock",
+        "description": "Policy status: Soft Block",
+        "defaults": {
+          "dark": "#f1c40f",
+          "light": "#f39c12",
+          "highContrast": "#f1c40f"
+        }
+      },
+      {
+        "id": "policy.pill.softBlock.background",
+        "description": "Policy pill background: Soft Block",
+        "defaults": {
+          "dark": "#f1c40f",
+          "light": "#f39c12",
+          "highContrast": "#f1c40f"
+        }
+      },
+      {
+        "id": "policy.pill.hardBlock",
+        "description": "Policy status: Hard Block",
+        "defaults": {
+          "dark": "#e74c3c",
+          "light": "#c0392b",
+          "highContrast": "#e74c3c"
+        }
+      },
+      {
+        "id": "policy.pill.hardBlock.background",
+        "description": "Policy pill background: Hard Block",
+        "defaults": {
+          "dark": "#e74c3c",
+          "light": "#c0392b",
+          "highContrast": "#e74c3c"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/validator.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.0.0"
+  }
+}
